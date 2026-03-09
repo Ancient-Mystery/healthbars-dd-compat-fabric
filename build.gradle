@@ -1,0 +1,55 @@
+plugins {
+    id "fabric-loom" version "1.14-SNAPSHOT"
+    id "java"
+}
+
+group = mod_group
+version = "${mod_version}+${minecraft_version}"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+loom {
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName.set("${mod_id}.refmap.json")
+    }
+}
+
+repositories {
+    flatDir { dirs "libs" }
+    maven { url "https://maven.terraformersmc.com/" }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+
+    // Required at runtime (provided by players), compile-only for us
+    // Required at runtime (provided by players), compile-only for us
+    modCompileOnly(files("libs/dynamic_difficulty-fabric-${dynamic_difficulty_version}.jar"))
+    modCompileOnly(files("libs/healthbars-fabric-${healthbars_version}.jar"))
+    modCompileOnly(files("libs/forgeconfigapiport-fabric-${fcap_version}.jar"))
+}
+
+processResources {
+    inputs.property "version", version
+    inputs.property "minecraft_version", minecraft_version
+    inputs.property "loader_version", loader_version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": version,
+               "minecraft_version": minecraft_version,
+               "loader_version": loader_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.muon.healthbars_dd_compat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "HealthTrackerRenderStateMixin"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

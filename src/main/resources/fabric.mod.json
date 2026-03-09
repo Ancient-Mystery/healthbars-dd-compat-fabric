@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "healthbars_dd_compat",
+  "version": "${version}",
+  "name": "Health Bars Dynamic Difficulty Compat",
+  "description": "Adds Dynamic Difficulty level display to Health Bars.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.muon.healthbars_dd_compat.HealthBarsDynamicDifficultyCompat"
+    ]
+  },
+  "mixins": [
+    "healthbars_dd_compat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15",
+    "minecraft": ">=${minecraft_version}",
+    "healthbars": "*",
+    "dynamic_difficulty": "*",
+    "forgeconfigapiport": "*"
+  }
+}
